@@ -106,7 +106,7 @@ A bonus is that the text is passed as `$1`, so nothing in it gets executed by th
 Two other small gotchas:
 
 * NickelMenu's `cmd_output` timeout has to be **under 10 seconds**, so the script retries for about 8 seconds while Wi-Fi connects.
-* Use plain `http://` on the local network. The Kobo's BusyBox `wget` often fails on HTTPS.
+* The Kobo's BusyBox `wget` is very limited. It can't send POST requests and has no SSL support at all, so HTTPS is out. That's why the webhook accepts `GET` with the entity and state in the query string, and why everything runs over plain `http://` on the local network.
 
 ### 🤖 Built together with Claude
 
@@ -125,11 +125,8 @@ She taps **Julute Av**, and the lights go out. Problem solved. 🎄
 ### 🔗 Open source projects used
 
 * [Home Assistant](https://www.home-assistant.io/) ([source](https://github.com/home-assistant/core)): the home automation platform running everything.
-* [Home Assistant Operating System](https://github.com/home-assistant/operating-system): the OS on the Raspberry Pi.
 * [ZHA (Zigbee Home Automation)](https://www.home-assistant.io/integrations/zha/): Home Assistant's built-in Zigbee integration.
-* [zigpy](https://github.com/zigpy/zigpy) and [zigpy-deconz](https://github.com/zigpy/zigpy-deconz): the Zigbee libraries behind ZHA, and the radio library for the ConBee stick.
 * [Tuya integration](https://www.home-assistant.io/integrations/tuya/): connects the outdoor Wi-Fi plugs.
 * [Shell Command](https://www.home-assistant.io/integrations/shell_command/), [Group](https://www.home-assistant.io/integrations/group/) and [Change device type of a switch](https://www.home-assistant.io/integrations/switch_as_x/): Home Assistant integrations used to write the file and group the lights.
 * [NickelMenu](https://pgaskin.net/NickelMenu/) ([source](https://github.com/pgaskin/NickelMenu)): custom menu items on the Kobo.
 * [BusyBox](https://busybox.net/): provides `wget` and `sh` on the Kobo.
-* [Jekyll](https://jekyllrb.com/): the static site generator behind this blog.
